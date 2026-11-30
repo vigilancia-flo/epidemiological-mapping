@@ -2304,19 +2304,26 @@ export default function MapLeishmaniose({ isPrivateView = false }) {
       )}
 
       <div className="flex-1 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden ml-0 md:ml-[var(--sidebar-width,16rem)] transition-all duration-300">
-        <header className="px-4 md:px-8 py-3 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-br from-[#4180ab] to-[#054060] backdrop-blur-md shadow-sm border-b border-white/10">
+        <header className="px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-r from-[#0f2b46] via-[#1a4a6e] to-[#4180ab] backdrop-blur-xl shadow-lg border-b border-white/10">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden p-2 text-white bg-white/10 rounded-lg hover:bg-white/20 active:scale-95 transition-all"
+              className="md:hidden p-2 text-white bg-white/10 rounded-xl hover:bg-white/20 active:scale-95 transition-all"
             >
               <Menu className="size-6" />
             </button>
-            <div className="flex items-center gap-2 text-white">
-              <MapIcon className="size-5 md:size-6" />
-              <h2 className="text-base md:text-xl font-bold tracking-wide">
-                Densidade de Casos por UBS - Floriano, PI
-              </h2>
+            <div className="flex items-center gap-3 text-white">
+              <div className="p-2 bg-white/10 rounded-xl shadow-inner">
+                <MapIcon className="size-5 md:size-6 text-blue-100" />
+              </div>
+              <div>
+                <h2 className="text-lg md:text-xl font-extrabold tracking-tight">
+                  Mapa Epidemiológico
+                </h2>
+                <p className="text-xs text-blue-200/80 font-medium">
+                  Casos de Leishmaniose
+                </p>
+              </div>
             </div>
           </div>
         </header>

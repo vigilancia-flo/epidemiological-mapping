@@ -450,20 +450,26 @@ export default function CommunicationChannel({ isPrivateView = false }) {
         />
 
         {/* ==================== HEADER ==================== */}
-        <header className="px-3 sm:px-4 md:px-8 py-3 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-br from-[#4180ab] to-[#054060] backdrop-blur-md shadow-sm border-b border-white/10">
-          <div className="flex items-center gap-3 md:gap-4 flex-1 min-w-0">
+        <header className="px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-r from-[#0f2b46] via-[#1a4a6e] to-[#4180ab] backdrop-blur-xl shadow-lg border-b border-white/10">
+          <div className="flex items-center gap-3">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden shrink-0 group p-2 text-white bg-white/10 rounded-xl hover:bg-white/20 border border-transparent hover:border-white/10 transition-all cursor-pointer"
-              aria-label="Abrir menu"
+              className="md:hidden p-2 text-white bg-white/10 rounded-xl hover:bg-white/20 active:scale-95 transition-all"
             >
-              <Menu className="size-5 sm:size-6 group-hover:scale-110 transition-transform" />
+              <Menu className="size-6" />
             </button>
-            <div className="flex items-center gap-2 min-w-0">
-              <Megaphone className="size-5 md:size-6 text-white shrink-0" />
-              <h2 className="text-sm sm:text-base md:text-xl font-bold tracking-wide text-white truncate">
-                Canal de Comunicação
-              </h2>
+            <div className="flex items-center gap-3 text-white">
+              <div className="p-2 bg-white/10 rounded-xl shadow-inner">
+                <Megaphone className="size-5 md:size-6 text-blue-100" />
+              </div>
+              <div>
+                <h2 className="text-lg md:text-xl font-extrabold tracking-tight">
+                  Canal de Comunicação
+                </h2>
+                <p className="text-xs text-blue-200/80 font-medium">
+                  Avisos oficiais e atualizações da equipe
+                </p>
+              </div>
             </div>
           </div>
         </header>

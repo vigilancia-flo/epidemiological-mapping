@@ -16,8 +16,6 @@ import {
 } from "recharts";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
-// 1. CURVA EPIDÊMICA (Gráfico de Linha)
-// 1. CURVA EPIDÊMICA (Gráfico de Linha)
 export function CurvaEpidemica({ pacientes }) {
   const isMobile = useIsMobile();
 
@@ -27,6 +25,9 @@ export function CurvaEpidemica({ pacientes }) {
     const map = new Map();
     const pad = (n) => String(n).padStart(2, "0");
 
+    let minDate = new Date();
+    let maxDate = new Date(0);
+
     pacientes.forEach((p) => {
       if (!p.data_notificacao) return;
       const d = new Date(`${p.data_notificacao}T12:00:00`);
@@ -35,36 +36,69 @@ export function CurvaEpidemica({ pacientes }) {
       const year = d.getFullYear();
       const jan1 = new Date(year, 0, 1, 12);
       const firstSunday = new Date(year, 0, 1 + ((7 - jan1.getDay()) % 7), 12);
+
       const se = Math.max(
         1,
         Math.floor((d - firstSunday) / (86400000 * 7)) + 1,
       );
 
+      const weekStart = new Date(
+        firstSunday.getTime() + (se - 1) * 86400000 * 7,
+      );
+
+      if (weekStart < minDate) minDate = weekStart;
+      if (weekStart > maxDate) maxDate = weekStart;
+
       const key = `${year}-${pad(se)}`;
-      const cur = map.get(key) || {
-        key,
-        year,
-        se,
-        start: firstSunday,
-        casos: 0,
-      };
+      const cur = map.get(key) || { casos: 0 };
       cur.casos += 1;
       map.set(key, cur);
     });
 
-    return Array.from(map.values())
-      .sort((a, b) => a.start - b.start)
-      .map((v) => {
-        const d = v.start;
-        const dd = pad(d.getDate());
-        const mm = pad(d.getMonth() + 1);
-        const yy = String(d.getFullYear()).slice(-2);
-        return {
-          ...v,
-          xLabel: `${dd}/${mm}/${yy}`,
-          xLabelShort: `${dd}/${mm}`,
-        };
+    if (map.size === 0) return [];
+
+    const sortedData = [];
+    let current = new Date(minDate.getTime());
+    const totalWeeks = Math.round((maxDate - minDate) / (86400000 * 7));
+
+    for (let i = 0; i <= totalWeeks; i++) {
+      const d = new Date(minDate.getTime() + i * 86400000 * 7);
+      const year = d.getFullYear();
+
+      const jan1 = new Date(year, 0, 1, 12);
+      const firstSunday = new Date(year, 0, 1 + ((7 - jan1.getDay()) % 7), 12);
+
+      let se = Math.floor((d - firstSunday) / (86400000 * 7)) + 1;
+
+      if (se < 1) {
+        const prevYear = year - 1;
+        const prevJan1 = new Date(prevYear, 0, 1, 12);
+        const prevFirstSunday = new Date(
+          prevYear,
+          0,
+          1 + ((7 - prevJan1.getDay()) % 7),
+          12,
+        );
+        se = Math.floor((d - prevFirstSunday) / (86400000 * 7)) + 1;
+      }
+
+      const key = `${year}-${pad(se)}`;
+      const found = map.get(key);
+
+      const dd = pad(d.getDate());
+      const mm = pad(d.getMonth() + 1);
+      const yy = String(d.getFullYear()).slice(-2);
+
+      sortedData.push({
+        year,
+        se,
+        casos: found ? found.casos : 0,
+        xLabel: `${dd}/${mm}/${yy}`,
+        xLabelShort: `${dd}/${mm}`,
       });
+    }
+
+    return sortedData;
   }, [pacientes]);
 
   return (

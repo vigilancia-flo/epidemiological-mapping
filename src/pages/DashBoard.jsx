@@ -797,22 +797,34 @@ export default function Dashboard({ isPrivateView = false }) {
         />
       )}
       <div className="flex-1 flex flex-col h-full w-full overflow-y-auto overflow-x-hidden ml-0 md:ml-[var(--sidebar-width,16rem)] transition-all duration-300">
-        <header className="px-4 md:px-8 py-2 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-br from-[#4180ab] to-[#054060] backdrop-blur-md shadow-sm border-b border-white/10">
-          <div className="flex items-center gap-3">
+        <header className="px-4 md:px-8 py-3.5 flex items-center justify-between sticky top-0 z-30 bg-gradient-to-r from-[#0f2b46] via-[#1a4a6e] to-[#4180ab] backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] border-b border-white/10 select-none">
+          <div className="flex items-center gap-3 md:gap-4">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="md:hidden p-2 text-white bg-white/10 rounded-lg hover:bg-white/20 active:scale-95 transition-all"
+              className="md:hidden p-2.5 text-white bg-white/10 rounded-xl hover:bg-white/20 shadow-inner active:scale-95 transition-all"
             >
-              <Menu className="size-6" />
+              <Menu className="size-5 sm:size-6" />
             </button>
-            <div className="flex items-center gap-2 text-white">
-              <LayoutDashboard className="size-5 md:size-6" />
-              <h2 className="text-sm sm:text-base md:text-xl font-bold tracking-wide text-white truncate">
-                {isUBSView ? "Painel da Unidade" : "Dados Gerais"}
-              </h2>
+
+            <div className="flex items-center gap-3 text-white">
+              {/* Ícone com container de vidro */}
+              <div className="hidden sm:flex p-2 bg-white/10 rounded-xl shadow-inner border border-white/5">
+                <LayoutDashboard className="size-5 text-blue-100" />
+              </div>
+
+              {/* Título com melhor tipografia */}
+              <div>
+                <h2 className="text-sm sm:text-base md:text-lg font-extrabold tracking-tight text-white truncate">
+                  {isUBSView ? "Painel da Unidade" : "Dados Gerais"}
+                </h2>
+                <p className="text-[10px] sm:text-xs text-blue-200/80 font-medium hidden sm:block">
+                  Sistema de Gestão Epidemiológica
+                </p>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {/* Botão de Instalação Mobile (PWA) */}
             {deferredPrompt && (
               <button
@@ -820,14 +832,20 @@ export default function Dashboard({ isPrivateView = false }) {
                 onClick={handleInstallClick}
                 aria-label="Instalar aplicativo"
                 title="Instalar aplicativo"
-                className="md:hidden inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-xl bg-gradient-to-r from-[#4180ab] to-[#054060] text-white text-xs font-semibold tracking-wide shadow-sm border border-[#4180ab]/30 dark:border-sky-400/20 hover:brightness-110 active:scale-95 transition-all duration-200 whitespace-nowrap shrink-0 hover:cursor-pointer"
+                className="md:hidden relative group inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold tracking-wide shadow-[0_0_15px_rgba(255,255,255,0.1)] border border-white/20 backdrop-blur-md active:scale-95 transition-all duration-300 whitespace-nowrap shrink-0 overflow-hidden"
               >
-                <Download className="size-4 shrink-0" />
-                <span>Instalar</span>
+                {/* Efeito de brilho ao passar o mouse */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
+
+                <Download className="size-4 shrink-0 drop-shadow-md" />
+                <span className="drop-shadow-md">Instalar</span>
               </button>
             )}
 
-            <UserProfileMenu className="hover:cursor-pointer" />
+            {/* Profile Menu (Adicionado um wrapper de vidro para combinar) */}
+            <div className="p-1 bg-white/5 rounded-full border border-white/10 shadow-sm backdrop-blur-sm">
+              <UserProfileMenu className="hover:cursor-pointer" />
+            </div>
           </div>
         </header>
 
