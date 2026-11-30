@@ -2208,7 +2208,7 @@ function EpidemiologicMap({ isPrivateView = false }) {
   }, [endemiaAtual, todosPacientes, activeStyle]);
 
   return (
-    <div className="flex h-screen w-full bg-slate-50 overflow-hidden">
+    <div className="flex h-screen w-full overflow-hidden bg-linear-to-r from-[#ffffff] via-[#d8e4ed] to-[#c8dbe8]">
       <Helmet>
         <title>Mapa Epidemiológico - Extensão Territórial</title>
       </Helmet>
@@ -2248,7 +2248,6 @@ function EpidemiologicMap({ isPrivateView = false }) {
           </div>
         </header>
 
-        {/* 4. ÁREA DO MAPA RESPONSIVA */}
         <main className="flex-1 p-2 md:p-6 relative flex flex-col">
           <div className="relative w-full h-full rounded-xl md:rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-200 flex-1">
             {isPrivateView ? (
@@ -2433,24 +2432,20 @@ function EpidemiologicMap({ isPrivateView = false }) {
                         )}
                       </MarkerContent>
                       <MarkerPopup className="w-75 p-0 overflow-hidden rounded-xl border border-slate-200 shadow-xl bg-white">
-                        {/* Imagem de Capa */}
                         <div className="relative h-36 w-full overflow-hidden group">
                           <img
                             src={place.image}
                             alt={place.name}
                             className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
                           />
-                          {/* Gradiente sutil para melhorar contraste se necessário */}
                           <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent" />
 
-                          {/* Badge de Categoria */}
                           <span className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm uppercase tracking-wider">
                             {place.category}
                           </span>
                         </div>
 
                         <div className="p-4 space-y-3">
-                          {/* Título e Avaliação */}
                           <div>
                             <h3 className="text-base font-bold leading-tight text-slate-800">
                               {place.name}
@@ -2474,13 +2469,11 @@ function EpidemiologicMap({ isPrivateView = false }) {
                             )}
                           </div>
 
-                          {/* Horário de Funcionamento */}
                           <div className="flex items-center gap-2 text-sm text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">
                             <Clock className="size-4 text-blue-500" />
                             <span className="font-medium">{place.hours}</span>
                           </div>
 
-                          {/* Botão de Ação */}
                           <div className="pt-1">
                             <Button
                               size="sm"

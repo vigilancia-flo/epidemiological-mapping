@@ -616,8 +616,8 @@ export default function SystemInformation() {
             </div>
           </div>
 
-          {/* CONTROLES DE TABELA (Aumentado o z-index aqui) */}
-          <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between bg-white/50 p-3 rounded-2xl border border-white backdrop-blur-sm relative z-50">
+          {/* CONTROLES DE TABELA */}
+          <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between bg-white/50 p-3 rounded-2xl border border-white backdrop-blur-sm relative z-30">
             <div className="relative w-full sm:w-80" ref={dropdownRef}>
               <button
                 type="button"
@@ -664,7 +664,7 @@ export default function SystemInformation() {
             <button
               onClick={fetchDados}
               disabled={loading}
-              className="flex items-center justify-center gap-2 sm:w-auto w-full px-5 py-3 bg-white border border-slate-200 text-slate-700 rounded-xl hover:bg-slate-50 hover:shadow-md transition-all shadow-sm disabled:opacity-50 text-sm font-bold group"
+              className="flex items-center justify-center gap-2 sm:w-auto w-full px-5 py-3 bg-white border border-slate-200 text-slate-700 rounded-xl hover:bg-slate-50 hover:shadow-md transition-all shadow-sm disabled:opacity-50 text-sm font-bold group cursor-pointer"
               title="Atualizar Dados"
             >
               <RefreshCw
