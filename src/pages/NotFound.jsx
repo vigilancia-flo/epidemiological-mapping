@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import ParticlesBg from "particles-bg";
 import { Helmet } from "react-helmet-async";
+import NotFoundImg from "../assets/404.png";
 
 export default function NotFound() {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export default function NotFound() {
       </Helmet>
       {/* Partículas */}
       <div className="pointer-events-none absolute inset-0 opacity-60">
-        <ParticlesBg type="circle" color="#054060" num={50} bg={true} />
+        <ParticlesBg type="thick" color="#054060" num={10} bg={true} />
       </div>
 
       {/* Blobs decorativos */}
@@ -51,29 +52,13 @@ export default function NotFound() {
             aria-hidden="true"
           />
 
-          {/* Ícone com anel pulsante */}
-          <div className="relative mx-auto mb-6 flex size-24 items-center justify-center sm:size-28">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-rose-400/20" />
-            <span className="relative flex size-20 items-center justify-center rounded-full bg-gradient-to-br from-rose-50 to-rose-100 ring-1 ring-inset ring-rose-200/60 sm:size-24">
-              <ShieldAlert
-                className="size-10 text-rose-500 sm:size-12"
-                aria-hidden="true"
-              />
-            </span>
-          </div>
-
           {/* 404 grande com gradiente */}
-          <h1 className="bg-gradient-to-r from-[#054060] to-[#0a7ea3] bg-clip-text text-6xl font-black tracking-tight text-transparent sm:text-7xl">
-            404
-          </h1>
-
-          <h2 className="mt-2 text-xl font-bold text-slate-800 sm:text-2xl">
-            Página não encontrada
-          </h2>
+          <img src={NotFoundImg} alt="" />
 
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-500 sm:text-base">
             A rota que você tentou acessar não existe, foi movida ou você não
-            tem permissão para visualizá-la.
+            tem permissão para visualizá-la. Volte para a Página anterior ou
+            inicial e tente novamente.
           </p>
 
           {/* Botões de ação */}

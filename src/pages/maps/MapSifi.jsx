@@ -2262,7 +2262,7 @@ export default function MapSifi({ isPrivateView = false }) {
   }, [todosPacientes, activeStyle, filtroPeriodo, dataInicio, dataFim]);
 
   return (
-    <div className="flex h-screen w-full bg-slate-50 overflow-hidden">
+    <div className="flex h-screen w-full bg-slate-50 overflow-hidden bg-linear-to-r from-[#ffffff] via-[#d8e4ed] to-[#c8dbe8]">
       <Helmet>
         <title>Mapa Epidemiológico - Sífilis</title>
       </Helmet>

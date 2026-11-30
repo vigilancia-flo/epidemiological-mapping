@@ -27,7 +27,6 @@
   <body>
     <div id="root"></div>
 
-    <!-- 🆕 Container fixo que vai segurar o VLibras -->
     <div
       id="vlibras-anchor"
       style="
@@ -48,9 +47,9 @@
 
     <script>
       (() => {
-        const MOBILE_BREAKPOINT = "(max-width: 767px)";
-        const isMobile = window.matchMedia(MOBILE_BREAKPOINT).matches;
-        if (isMobile) return;
+        // const MOBILE_BREAKPOINT = "(max-width: 767px)";
+        // const isMobile = window.matchMedia(MOBILE_BREAKPOINT).matches;
+        // if (isMobile) return;
 
         // UserWay
         const userwayScript = document.createElement("script");
@@ -63,7 +62,6 @@
         vlibrasScript.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
         vlibrasScript.async = true;
         vlibrasScript.onload = () => {
-          // Fica observando quando o VLibras for injetado no DOM
           const observer = new MutationObserver(() => {
             const wrapper = document.getElementById("vlibras-access-wrapper");
             const anchor = document.getElementById("vlibras-anchor");

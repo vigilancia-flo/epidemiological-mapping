@@ -2287,7 +2287,7 @@ export default function MapLeishmaniose({ isPrivateView = false }) {
   ]);
 
   return (
-    <div className="flex h-screen w-full bg-slate-50 overflow-hidden">
+    <div className="flex h-screen w-full bg-slate-50 overflow-hidden bg-linear-to-r from-[#ffffff] via-[#d8e4ed] to-[#c8dbe8]">
       <Helmet>
         <title>Mapa Epidemiológico - Leishmaniose</title>
       </Helmet>
