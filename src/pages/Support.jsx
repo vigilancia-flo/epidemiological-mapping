@@ -75,10 +75,12 @@ const SUGGESTIONS = [
   "Como atualizo os dados do mapa?",
   "O que significa 'Casos em Alerta'?",
   "Quem tem acesso à Área do Profissional?",
+  "Quais são os bairros mais afetados pela Dengue?",
+  "Faça um apanhamento geral com todos os agravos.",
 ];
 
 const STORAGE_KEY = "epidata_chat_history_v1";
-const REQUEST_TIMEOUT_MS = 30_000;
+const REQUEST_TIMEOUT_MS = 60_000;
 const MAX_INPUT_LENGTH = 2_000;
 
 const MENSAGEM_INICIAL = {
@@ -503,7 +505,9 @@ function Support({ isPrivateView = false }) {
         },
       ]);
     } catch (error) {
-      if (error?.name === "AbortError") {
+      const isTimeout = error === "timeout" || error?.name === "AbortError";
+
+      if (isTimeout) {
         if (abortRef.current === controller) {
           setMessages((prev) => [
             ...prev,
