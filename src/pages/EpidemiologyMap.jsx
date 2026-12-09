@@ -17,6 +17,7 @@ import SidebarPrivate from "@/components/private/SidebarPrivate.jsx";
 import EndemiasFilter from "../components/EndemiasFilter.jsx";
 import EndemiasFilterPrivate from "../components/private/EndemiasFilterPrivate.jsx";
 import ButtonTheme from "../components/ButtonTheme.jsx";
+import MapLoader from "../components/MapLoader.jsx";
 import {
   Activity,
   Map as MapIcon,
@@ -1940,7 +1941,10 @@ function EpidemiologicMap({ isPrivateView = false }) {
   const mapRef = useRef(null);
   const [activeStyle, setActiveStyle] = useState("light");
   const [geoData, setGeoData] = useState(bairrosFlorianoGeoJSON);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    const jaViuLoading = sessionStorage.getItem("@SIGEP:jaViuLoading");
+    return jaViuLoading ? false : true;
+  });
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -2062,22 +2066,39 @@ function EpidemiologicMap({ isPrivateView = false }) {
   };
 
   useEffect(() => {
-    setLoading(true);
     const apiUrl = import.meta.env.VITE_API_URL;
+    const jaViuLoading = sessionStorage.getItem("@SIGEP:jaViuLoading");
 
-    fetch(`${apiUrl}/api/dengue/`)
+    // Função para buscar os dados
+    const buscarDados = fetch(`${apiUrl}/api/dengue/`)
       .then((res) => {
         if (!res.ok) throw new Error("Erro na requisição da API do Mapa");
         return res.json();
       })
-      .then((data) => {
-        setTodosPacientes(data);
-        setLoading(false);
-      })
       .catch((err) => {
         console.error("Erro ao buscar mapa:", err);
-        setLoading(false);
+        return [];
       });
+
+    if (jaViuLoading) {
+      // Se já viu, busca os dados rapidamente sem o atraso artificial
+      buscarDados.then((dados) => {
+        setTodosPacientes(dados);
+      });
+    } else {
+      // Se for a primeira vez na sessão, aplica o tempo mínimo e mostra o loader
+      const tempoMinimoDeLoading = new Promise(
+        (resolve) => setTimeout(resolve, 2000), // 5 segundos para garantir a animação
+      );
+
+      Promise.all([buscarDados, tempoMinimoDeLoading]).then(([dados]) => {
+        setTodosPacientes(dados);
+        setLoading(false);
+
+        // Salva na sessão que o usuário já viu o loading
+        sessionStorage.setItem("@SIGEP:jaViuLoading", "true");
+      });
+    }
   }, []);
 
   const extrairBairro = (endereco) => {
@@ -2263,9 +2284,7 @@ function EpidemiologicMap({ isPrivateView = false }) {
             )}
 
             {loading ? (
-              <div className="flex h-full items-center justify-center">
-                <Activity className="size-8 text-blue-500 animate-spin" />
-              </div>
+              <MapLoader />
             ) : (
               <div className="relative w-full h-full">
                 <div
