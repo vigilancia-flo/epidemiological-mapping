@@ -2088,7 +2088,7 @@ function EpidemiologicMap({ isPrivateView = false }) {
     } else {
       // Se for a primeira vez na sessão, aplica o tempo mínimo e mostra o loader
       const tempoMinimoDeLoading = new Promise(
-        (resolve) => setTimeout(resolve, 5000), // 5 segundos para garantir a animação
+        (resolve) => setTimeout(resolve, 2000), // 5 segundos para garantir a animação
       );
 
       Promise.all([buscarDados, tempoMinimoDeLoading]).then(([dados]) => {
