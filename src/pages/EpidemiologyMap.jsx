@@ -1939,7 +1939,7 @@ const marcadores = [
 
 function EpidemiologicMap({ isPrivateView = false }) {
   const mapRef = useRef(null);
-  const [activeStyle, setActiveStyle] = useState("light");
+  const [activeStyle, setActiveStyle] = useState("openstreetmap");
   const [geoData, setGeoData] = useState(bairrosFlorianoGeoJSON);
   const [loading, setLoading] = useState(() => {
     const jaViuLoading = sessionStorage.getItem("@SIGEP:jaViuLoading");

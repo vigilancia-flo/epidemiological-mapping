@@ -1949,7 +1949,7 @@ export default function MapDengue({ isPrivateView = false }) {
   } = useFiltrosMapa();
 
   const mapRef = useRef(null);
-  const [activeStyle, setActiveStyle] = useState("light");
+  const [activeStyle, setActiveStyle] = useState("openstreetmap");
   const [geoData, setGeoData] = useState(bairrosFlorianoGeoJSON);
   const [loading, setLoading] = useState(true);
 

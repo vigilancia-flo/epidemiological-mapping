@@ -3,7 +3,6 @@ import { Layers, Check, ChevronDown } from "lucide-react";
 
 // Opções de estilo de mapa com ícones/descrições
 const MAP_STYLES = [
-  { value: "light", label: "Claro (Carto)", desc: "Padrão claro" },
   { value: "openstreetmap", label: "OpenStreetMap", desc: "Colaborativo" },
   { value: "openstreetmap3d", label: "Visão 3D", desc: "Relevo e edifícios" },
   { value: "satellite", label: "Satélite", desc: "Imagem real" },
