@@ -234,7 +234,6 @@ export default function SystemInformation() {
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [uploadFile, setUploadFile] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [isSyncing, setIsSyncing] = useState(false);
 
   const [isTableDropdownOpen, setIsTableDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -316,29 +315,6 @@ export default function SystemInformation() {
   useEffect(() => {
     fetchDados();
   }, [tabelaAtiva]);
-
-  const handleSyncGoverno = async () => {
-    setIsSyncing(true);
-    setMensagem({
-      texto: "Sincronizando com o Ministério da Saúde...",
-      tipo: "sucesso",
-    });
-    try {
-      const response = await fetch(`${baseUrl}/api/sincronizar-governo/`, {
-        method: "POST",
-        headers: getAuthHeaders(),
-      });
-      const data = await response.json();
-      if (handleAuthError(response.status)) return;
-      if (!response.ok) throw new Error(data.erro || "Falha na sincronização.");
-      mostrarMensagem(data.mensagem, "sucesso");
-      fetchDados();
-    } catch (error) {
-      mostrarMensagem(error.message || "Erro ao sincronizar.", "erro");
-    } finally {
-      setIsSyncing(false);
-    }
-  };
 
   const dadosFiltrados = useMemo(() => {
     if (!searchTerm) return dados;
@@ -803,21 +779,6 @@ export default function SystemInformation() {
               <div className="grid grid-cols-2 sm:grid-cols-3 md:flex md:flex-row md:flex-wrap md:justify-end gap-2 w-full xl:w-auto relative">
                 {podeEditar && (
                   <>
-                    {isAdmin && (
-                      <button
-                        onClick={handleSyncGoverno}
-                        disabled={isSyncing}
-                        className="w-full md:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:hover:translate-y-0 cursor-pointer"
-                      >
-                        {isSyncing ? (
-                          <RefreshCw className="size-4 animate-spin" />
-                        ) : (
-                          <Database className="size-4" />
-                        )}{" "}
-                        <span className="hidden sm:inline">Sincronizar</span>{" "}
-                        DataSUS
-                      </button>
-                    )}
                     {isAdmin && (
                       <button
                         onClick={() => setIsReportModalOpen(true)}

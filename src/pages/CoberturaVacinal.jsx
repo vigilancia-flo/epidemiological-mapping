@@ -153,6 +153,26 @@ const isAdminUser = () => {
   }
 };
 
+const DIAS_DADO_ANTIGO = 3;
+
+/* Só afirma que o dado é oficial quando todas as vacinas vieram da coleta automática. */
+function resumirFonte(dados) {
+  const oficial =
+    dados.length > 0 &&
+    dados.every((d) => d.origem === "painel" && d.painel_atualizado_em);
+  if (!oficial) return null;
+
+  const maisAntiga = new Date(
+    Math.min(...dados.map((d) => new Date(d.painel_atualizado_em).getTime())),
+  );
+  const [ano, mes] = dados[0].mes_referencia.split("-");
+  return {
+    atualizadoEm: maisAntiga.toLocaleDateString("pt-BR"),
+    referencia: `${mes}/${ano}`,
+    antigo: Date.now() - maisAntiga.getTime() > DIAS_DADO_ANTIGO * 86_400_000,
+  };
+}
+
 function matchFaixa(imunobiologico, regra) {
   const nome = normalizar(imunobiologico);
 
@@ -306,7 +326,6 @@ export default function DashboardCoberturaVacinal({ isPrivateView = true }) {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const anoVigente = 2026;
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -330,17 +349,6 @@ export default function DashboardCoberturaVacinal({ isPrivateView = true }) {
           throw new Error(`Erro ${response.status} ao buscar dados`);
         }
         const data = await response.json();
-        console.log("[CoberturaVacinal] registros:", data.length);
-        console.log("[CoberturaVacinal] anos:", [
-          ...new Set(data.map((d) => d.ano)),
-        ]);
-        console.log(
-          "[CoberturaVacinal] vacinas do ano:",
-          data
-            .filter((d) => Number(d.ano) === anoVigente)
-            .map((d) => d.imunobiologico),
-        );
-
         setDadosVacinais(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("[CoberturaVacinal] erro:", error);
@@ -352,10 +360,20 @@ export default function DashboardCoberturaVacinal({ isPrivateView = true }) {
     fetchDados();
   }, []);
 
-  const dadosAno = useMemo(
-    () => dadosVacinais.filter((d) => Number(d.ano) === anoVigente),
+  const anoVigente = useMemo(
+    () =>
+      dadosVacinais.length
+        ? Math.max(...dadosVacinais.map((d) => Number(d.ano)))
+        : new Date().getFullYear(),
     [dadosVacinais],
   );
+
+  const dadosAno = useMemo(
+    () => dadosVacinais.filter((d) => Number(d.ano) === anoVigente),
+    [dadosVacinais, anoVigente],
+  );
+
+  const fonte = useMemo(() => resumirFonte(dadosAno), [dadosAno]);
 
   const vacinasNaoAlocadas = useMemo(() => {
     const alocadas = new Set();
@@ -435,7 +453,9 @@ export default function DashboardCoberturaVacinal({ isPrivateView = true }) {
                   Cobertura Vacinal
                 </h2>
                 <p className="text-xs text-blue-200/80 font-medium">
-                  Período de 20206
+                  {fonte
+                    ? `Floriano (PI) · dados até ${fonte.referencia}`
+                    : `Ano de ${anoVigente}`}
                 </p>
               </div>
             </div>
@@ -473,10 +493,22 @@ export default function DashboardCoberturaVacinal({ isPrivateView = true }) {
                   <Info className="size-5 text-[#4180ab]" />
                 </div>
                 <p className="text-sm md:text-base leading-relaxed">
-                  <strong className="font-bold">Nota sobre os dados:</strong> As
-                  informações são importadas diretamente do site oficial
-                  (SINAN/DataSUS). Por isso, pode haver um pequeno atraso entre
-                  a notificação e a atualização nesta plataforma.
+                  <strong className="font-bold">Nota sobre os dados:</strong>{" "}
+                  {fonte ? (
+                    <>
+                      Cobertura por município de residência, do painel do
+                      Ministério da Saúde (RNDS) atualizado em{" "}
+                      {fonte.atualizadoEm}. Os valores do ano são preliminares.
+                      {fonte.antigo && (
+                        <strong className="block text-amber-700">
+                          Atenção: estes dados estão há mais de{" "}
+                          {DIAS_DADO_ANTIGO} dias sem atualização.
+                        </strong>
+                      )}
+                    </>
+                  ) : (
+                    "Há valores inseridos manualmente, que podem diferir do painel oficial do Ministério da Saúde."
+                  )}
                 </p>
               </div>
 
