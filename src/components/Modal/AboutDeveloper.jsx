@@ -88,7 +88,7 @@ export default function AboutDeveloper({ isOpen, onClose }) {
                     positivamente a sociedade e a área da saúde.
                   </p>
                   <a
-                    href="https://portifoliopro-victorsarris.netlify.app/"
+                    href="portifolio-lilac-gamma.vercel.app"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4180ab] transition-colors hover:text-[#32678c] sm:text-base"

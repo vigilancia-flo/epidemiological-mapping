@@ -2085,8 +2085,20 @@ export default function MapViolencia({ isPrivateView = true }) {
   useEffect(() => {
     setLoading(true);
     const apiUrl = import.meta.env.VITE_API_URL;
-    fetch(`${apiUrl}/api/violenciadomestica/`)
+    const token =
+      localStorage.getItem("access_token") ||
+      localStorage.getItem("token") ||
+      sessionStorage.getItem("access_token");
+    // Dados restritos a profissionais: a API exige o login
+    fetch(`${apiUrl}/api/violenciadomestica/`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
       .then((res) => {
+        if (res.status === 401) {
+          localStorage.clear();
+          sessionStorage.clear();
+          window.location.href = "/";
+        }
         if (!res.ok) throw new Error("Erro na requisição da API de Violência");
         return res.json();
       })

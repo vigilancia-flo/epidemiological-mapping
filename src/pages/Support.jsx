@@ -134,15 +134,26 @@ async function postChatMessage(message, signal) {
   const rawApiUrl = import.meta.env.VITE_API_URL || "";
   const apiUrl = rawApiUrl.replace(/\/+$/, "");
 
-  const response = await fetch(`${apiUrl}/api/chat/`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({ message }),
-    signal,
-  });
+  const token =
+    localStorage.getItem("access_token") ||
+    localStorage.getItem("token") ||
+    sessionStorage.getItem("access_token");
+
+  const enviar = (comLogin) =>
+    fetch(`${apiUrl}/api/chat/`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        ...(comLogin ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify({ message }),
+      signal,
+    });
+
+  let response = await enviar(Boolean(token));
+  // Login vencido: o chat é público, então segue como visitante
+  if (response.status === 401 && token) response = await enviar(false);
 
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} ${response.statusText}`);
